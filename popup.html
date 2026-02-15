@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPSN Calculator (Daily)</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <main class="app">
+        <h1>RPSN Calculator <span class="badge">daily</span></h1>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="tab-1">1 Installment</button>
+            <button class="tab" data-tab="tab-3">3 Installments</button>
+            <button class="tab" data-tab="tab-custom">Custom</button>
+        </nav>
+
+        <!-- Tab 1: Single installment -->
+        <section id="tab-1" class="tab-content active">
+            <label>Loan amount
+                <input type="number" id="t1-loan" placeholder="e.g. 10000" min="0" step="any" />
+            </label>
+            <label>Repayment amount
+                <input type="number" id="t1-repay" placeholder="e.g. 10500" min="0" step="any" />
+            </label>
+            <label>Days until repayment
+                <input type="number" id="t1-days" placeholder="e.g. 30" min="1" step="1" />
+            </label>
+            <button class="btn-calc" id="t1-calc">Calculate RPSN</button>
+            <div class="result" id="t1-result"></div>
+        </section>
+
+        <!-- Tab 2: Three installments -->
+        <section id="tab-3" class="tab-content">
+            <label>Loan amount
+                <input type="number" id="t3-loan" placeholder="e.g. 10000" min="0" step="any" />
+            </label>
+            <div class="installment-row">
+                <label>1st repayment
+                    <input type="number" id="t3-amt1" placeholder="Amount" min="0" step="any" />
+                </label>
+                <label>Day
+                    <input type="number" id="t3-day1" placeholder="31" value="31" min="1" step="1" />
+                </label>
+            </div>
+            <div class="installment-row">
+                <label>2nd repayment
+                    <input type="number" id="t3-amt2" placeholder="Amount" min="0" step="any" />
+                </label>
+                <label>Day
+                    <input type="number" id="t3-day2" placeholder="62" value="62" min="1" step="1" />
+                </label>
+            </div>
+            <div class="installment-row">
+                <label>3rd repayment
+                    <input type="number" id="t3-amt3" placeholder="Amount" min="0" step="any" />
+                </label>
+                <label>Day
+                    <input type="number" id="t3-day3" placeholder="93" value="93" min="1" step="1" />
+                </label>
+            </div>
+            <button class="btn-calc" id="t3-calc">Calculate RPSN</button>
+            <div class="result" id="t3-result"></div>
+        </section>
+
+        <!-- Tab 3: Custom installments -->
+        <section id="tab-custom" class="tab-content">
+            <label>Loan amount
+                <input type="number" id="tc-loan" placeholder="e.g. 10000" min="0" step="any" />
+            </label>
+            <div id="tc-rows"></div>
+            <button class="btn-add" id="tc-add">+ Add installment</button>
+            <button class="btn-calc" id="tc-calc">Calculate RPSN</button>
+            <div class="result" id="tc-result"></div>
+        </section>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

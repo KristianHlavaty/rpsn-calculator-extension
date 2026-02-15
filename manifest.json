@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "RPSN Calculator (Daily)",
+  "version": "0.0.1",
+  "description": "Daily RPSN calculator with tabs (1 installment / 3 installments / custom).",
+  "action": {
+    "default_title": "RPSN Calculator",
+    "default_popup": "popup.html"
+  }
+}
